@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoachPro Paris - Trouvez votre coach business</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .landing {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 48px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* ---- LEFT COLUMN ---- */
+        .left {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            padding-top: 16px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 72px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #a1a1a1;
+            max-width: 480px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        .badge svg {
+            width: 22px;
+            height: 22px;
+            color: #e0e0e0;
+        }
+
+        .cta-row {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #c8e630;
+            color: #0a0a0a;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #d4f040;
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .link-secondary {
+            color: #a1a1a1;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .link-secondary:hover {
+            color: #ffffff;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .stat-card {
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #a1a1a1;
+            max-width: 220px;
+        }
+
+        .stat-card .number {
+            font-size: 72px;
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1;
+            color: #ffffff;
+        }
+
+        /* ---- RIGHT COLUMN ---- */
+        .right {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            padding: 6px 6px 6px 20px;
+            gap: 12px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: #a1a1a1;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-bar input::placeholder {
+            color: #666;
+        }
+
+        .btn-search {
+            background: #c8e630;
+            color: #0a0a0a;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.2s;
+        }
+
+        .btn-search:hover {
+            background: #d4f040;
+        }
+
+        /* Filter row */
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 4px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: #e0e0e0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Featured Mentor Card */
+        .featured-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 380px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .featured-card .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .featured-card .tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(30,30,30,0.85);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        .featured-card .rating {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #c8e630;
+            color: #0a0a0a;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .featured-card .rating .star {
+            font-size: 11px;
+        }
+
+        .featured-card .card-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .featured-card .name {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .featured-card .experience {
+            font-size: 13px;
+            color: #a1a1a1;
+        }
+
+        .btn-contact {
+            background: #fff;
+            color: #0a0a0a;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-contact:hover {
+            background: #e0e0e0;
+        }
+
+        /* Small Mentor Cards */
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .mentor-card {
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mentor-card .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mentor-card .tag-sm {
+            background: #1e1e1e;
+            color: #d0d0d0;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        .mentor-card .rating-sm {
+            font-size: 12px;
+            font-weight: 600;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .mentor-card .rating-sm .star {
+            color: #c8e630;
+            font-size: 11px;
+        }
+
+        .mentor-card .name-sm {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .mentor-card .exp-sm {
+            font-size: 13px;
+            color: #a1a1a1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .landing {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+            }
+            .hero-title {
+                font-size: 52px;
+            }
+            .stat-card .number {
+                font-size: 52px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 38px;
+            }
+            .badges {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .mentors-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-card .number {
+                font-size: 44px;
+            }
+            .featured-card {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="landing">
+        <!-- LEFT COLUMN -->
+        <section class="left">
+            <h1 class="hero-title">Votre chemin<br>vers la réussite</h1>
+
+            <p class="hero-subtitle">
+                Trouvez le coach business qui vous accompagnera
+                dans votre développement professionnel, atteindra
+                vos objectifs et construira l'avenir dont vous rêvez.
+            </p>
+
+            <div class="badges">
+                <span class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                    En ligne
+                </span>
+                <span class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    À votre rythme
+                </span>
+                <span class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Certifié
+                </span>
+            </div>
+
+            <div class="cta-row">
+                <a href="#" class="btn-primary">
+                    Commencer maintenant
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#" class="link-secondary">En savoir plus</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p class="label">Coachs et mentors avec une expertise reconnue.</p>
+                    <p class="number">2799</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Clients accompagnés qui ont atteint leurs objectifs.</p>
+                    <p class="number">801K</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN -->
+        <section class="right">
+            <div class="search-bar">
+                <input type="text" placeholder="Ex : Management d'équipe">
+                <button class="btn-search">Rechercher</button>
+            </div>
+
+            <div class="filter-row">
+                <button class="filter-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="6" y1="18" x2="18" y2="18"/><circle cx="10" cy="6" r="2" fill="currentColor"/><circle cx="14" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/></svg>
+                    Filtrer
+                </button>
+                <button class="filter-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M7 4l-3 3M7 4l3 3"/><path d="M17 20V4M17 20l-3-3M17 20l3-3"/></svg>
+                    Trier
+                </button>
+            </div>
+
+            <!-- Featured Coach -->
+            <div class="featured-card">
+                <img class="card-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=500&fit=crop&crop=face" alt="Antoine Moreau">
+                <div class="overlay"></div>
+                <span class="tag">Stratégie</span>
+                <span class="rating">4.9 <span class="star">&#9733;</span></span>
+                <div class="card-info">
+                    <div>
+                        <p class="name">Antoine Moreau</p>
+                        <p class="experience">32 ans d'expérience</p>
+                    </div>
+                    <button class="btn-contact">Contacter</button>
+                </div>
+            </div>
+
+            <!-- Small Coach Cards -->
+            <div class="mentors-grid">
+                <div class="mentor-card">
+                    <div class="card-header">
+                        <span class="tag-sm">Finance</span>
+                        <span class="rating-sm">4.7 <span class="star">&#9733;</span></span>
+                    </div>
+                    <p class="name-sm">Pierre Duval</p>
+                    <p class="exp-sm">24 ans d'expérience</p>
+                </div>
+                <div class="mentor-card">
+                    <div class="card-header">
+                        <span class="tag-sm">Management</span>
+                        <span class="rating-sm">4.8 <span class="star">&#9733;</span></span>
+                    </div>
+                    <p class="name-sm">Claire Martin</p>
+                    <p class="exp-sm">28 ans d'expérience</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
